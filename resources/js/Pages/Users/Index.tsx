@@ -51,7 +51,7 @@ export default function Index({ auth, users }: PageProps<{ users: User[] }>) {
               <Group>
                 <ActionIcon
                   variant="filled"
-                  aria-label="Settings"
+                  aria-label={`Edit ${user.name}`}
                   onClick={(e: React.MouseEvent) => {
                     e.stopPropagation();
                     router.get(route('users.edit', user.id))
@@ -62,7 +62,7 @@ export default function Index({ auth, users }: PageProps<{ users: User[] }>) {
                 <ActionIcon
                   variant="filled"
                   color="red"
-                  aria-label="Settings"
+                  aria-label={`Delete ${user.name}`}
                   onClick={(e: React.MouseEvent) => {
                     e.stopPropagation();
                     deleteConfirmationModal({

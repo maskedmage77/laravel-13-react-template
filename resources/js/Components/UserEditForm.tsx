@@ -1,5 +1,5 @@
 import { Button, PasswordInput, Stack, TextInput } from '@mantine/core';
-import { router, useForm } from '@inertiajs/react';
+import { useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
 import { User } from '@/types';
 
@@ -17,7 +17,6 @@ export default function UserEditForm({ user }: { user: User }) {
 
     put(route('users.update', user.id), {
       preserveScroll: true,
-      onSuccess: () => router.get('/users')
     });
   };
 

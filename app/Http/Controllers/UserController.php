@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
 use Inertia\Inertia;
 
@@ -35,28 +35,16 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        $validatedRequest = $request->validate([
-            'name' => 'required',
-            'email' => 'required',
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user = User::create([
-            'name' => $validatedRequest['name'],
-            'email' => $validatedRequest['email'],
-            'password' => $validatedRequest['password'],
-
-        ]);
+        // The model's `hashed` cast takes care of hashing the password.
+        User::create($validated);
 
         return redirect()->route('users.index');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
@@ -74,22 +62,18 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        $validatedRequest = $request->validate([
-            'name' => 'required',
-            'email' => 'required',
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user)],
+            // Left blank, the existing password is kept.
+            'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user->name = $validatedRequest['name'];
-        $user->email = $validatedRequest['email'];
-
-        if ($request->password != null) {
-            $validatedPassword = $request->validate([
-                'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            ]);
-            $user->password = Hash::make($validatedPassword['password']);
+        if (blank($validated['password'] ?? null)) {
+            unset($validated['password']);
         }
 
-        $user->update($validatedRequest);
+        $user->update($validated);
 
         return redirect()->route('users.index');
     }

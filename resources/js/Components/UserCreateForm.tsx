@@ -1,5 +1,5 @@
 import { Button, PasswordInput, Stack, TextInput } from '@mantine/core';
-import { router, useForm } from '@inertiajs/react';
+import { useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
 
 export default function UserCreateForm() {
@@ -16,7 +16,6 @@ export default function UserCreateForm() {
 
     post(route('users.store'), {
       preserveScroll: true,
-      onSuccess: () => router.get('/users')
     });
   };
 

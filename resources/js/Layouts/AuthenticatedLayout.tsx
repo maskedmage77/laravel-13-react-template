@@ -86,7 +86,7 @@ export default function Authenticated({ auth, children }: Props) {
 
             <ActionIcon
               variant="outline"
-              aria-label="Settings"
+              aria-label="Toggle colour scheme"
               onClick={() => {
                 toggleColorScheme();
               }}
@@ -101,7 +101,7 @@ export default function Authenticated({ auth, children }: Props) {
             <Menu position="bottom-end">
 
               <Menu.Target>
-                <ActionIcon variant="outline" aria-label="Settings">
+                <ActionIcon variant="outline" aria-label="Account menu">
                   <User style={{ width: '70%', height: '70%' }} weight="bold" />
                 </ActionIcon>
               </Menu.Target>
